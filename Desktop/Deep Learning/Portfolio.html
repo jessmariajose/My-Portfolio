@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jess Maria Jose — Data Science Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0a0f1e;
+      --navy-mid: #111827;
+      --navy-light: #1a2540;
+      --gold: #c9a84c;
+      --gold-light: #e8c97e;
+      --cream: #f5f0e8;
+      --white: #ffffff;
+      --muted: #8a9ab5;
+      --border: rgba(201,168,76,0.2);
+      --card-bg: rgba(26,37,64,0.7);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--navy);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ─── BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 80%, rgba(10,30,80,0.5) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6vw;
+      background: rgba(10,15,30,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 10vw;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      gap: 5vw;
+      padding-top: 8rem;
+    }
+    .hero-text { flex: 1; }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.2s forwards;
+    }
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.7s 0.4s forwards;
+    }
+    .hero-name span { color: var(--gold); }
+    .hero-tagline {
+      margin-top: 1.4rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 480px;
+      line-height: 1.7;
+      font-weight: 300;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.6s forwards;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.4rem;
+      opacity: 0;
+      animation: fadeUp 0.7s 0.8s forwards;
+    }
+    .btn-primary {
+      padding: 0.75rem 2rem;
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-outline {
+      padding: 0.75rem 2rem;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-2px); }
+
+    /* Avatar */
+    .hero-avatar {
+      flex-shrink: 0;
+      opacity: 0;
+      animation: fadeIn 0.9s 0.5s forwards;
+    }
+    .avatar-ring {
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      padding: 8px;
+      position: relative;
+    }
+    .avatar-inner {
+      width: 100%; height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-light) 0%, #1e3060 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: -0.02em;
+    }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: -12px;
+      border-radius: 50%;
+      border: 1px dashed rgba(201,168,76,0.3);
+      animation: spin 20s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── SECTION HEADER ─── */
+    .section-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .section-divider {
+      width: 60px; height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--navy-mid); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 1rem;
+    }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    /* ─── SKILLS ─── */
+    #skills {}
+    .skills-categories { display: flex; flex-direction: column; gap: 2.4rem; }
+    .skill-category-title {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .skill-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+    .pill {
+      padding: 0.45rem 1.1rem;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--cream);
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .pill:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.07); }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--navy-mid); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.6rem;
+    }
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+      transform-origin: left;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.4); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.15);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .project-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+      line-height: 1.3;
+    }
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.75;
+      margin-bottom: 1.4rem;
+      font-weight: 300;
+    }
+    .project-desc li { margin-left: 1rem; margin-bottom: 0.3rem; }
+    .tech-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .tech-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.35);
+      padding: 0.25rem 0.65rem;
+    }
+
+    /* ─── CERTIFICATIONS ─── */
+    #certifications {}
+    .cert-list { display: flex; flex-direction: column; gap: 1rem; }
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 1.4rem 1.6rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-item:hover { border-color: rgba(201,168,76,0.5); transform: translateX(4px); }
+    .cert-icon {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      margin-top: 2px;
+    }
+    .cert-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--white);
+      margin-bottom: 0.2rem;
+    }
+    .cert-issuer {
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--navy-mid); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5vw;
+      align-items: start;
+    }
+    .contact-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 300;
+      max-width: 420px;
+    }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.1rem 1.4rem;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      text-decoration: none;
+      color: var(--cream);
+      transition: border-color 0.2s, color 0.2s, transform 0.2s;
+    }
+    .contact-link:hover { border-color: var(--gold); color: var(--gold); transform: translateX(4px); }
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .contact-link-label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-link-value { font-size: 0.88rem; font-weight: 500; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      padding: 2rem 10vw;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      section { padding: 4rem 6vw; }
+      #hero { flex-direction: column-reverse; text-align: center; gap: 2.5rem; }
+      .hero-tagline { margin: 1rem auto 0; }
+      .hero-cta { justify-content: center; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .avatar-ring { width: 180px; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">JMJ</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-text">
+      <p class="hero-eyebrow">Data Science Intern</p>
+      <h1 class="hero-name">Jess Maria<br><span>Jose</span></h1>
+      <p class="hero-tagline">Aspiring Data Scientist passionate about turning raw data into actionable insights.</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary">View Projects</a>
+        <a href="#contact" class="btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-avatar">
+      <div class="avatar-ring">
+        <div class="avatar-inner">JMJ</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">Introduction</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm Jess Maria Jose, a Data Science Intern with a deep passion for uncovering meaningful patterns in data and building intelligent systems that solve real-world problems.</p>
+        <p>My work spans machine learning, computer vision, and full-stack development — blending analytical rigor with practical engineering to deliver impactful solutions. I thrive at the intersection of data, technology, and creativity.</p>
+        <p>Whether it's designing a real-time face recognition system or crafting a movie recommender powered by NLP, I bring curiosity and precision to every project I take on.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">9+</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">12+</div>
+          <div class="stat-label">Technologies</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">∞</div>
+          <div class="stat-label">Curiosity</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <p class="section-label">Expertise</p>
+    <h2 class="section-title">Skills</h2>
+    <div class="section-divider"></div>
+    <div class="skills-categories">
+      <div>
+        <p class="skill-category-title">Data Science & Machine Learning</p>
+        <div class="skill-pills">
+          <div class="pill">Python</div>
+          <div class="pill">SQL</div>
+          <div class="pill">Machine Learning</div>
+          <div class="pill">Pandas</div>
+          <div class="pill">Scikit-learn</div>
+          <div class="pill">Matplotlib</div>
+          <div class="pill">NLP</div>
+        </div>
+      </div>
+      <div>
+        <p class="skill-category-title">Computer Vision & AI</p>
+        <div class="skill-pills">
+          <div class="pill">OpenCV</div>
+          <div class="pill">MediaPipe</div>
+          <div class="pill">Face Recognition</div>
+        </div>
+      </div>
+      <div>
+        <p class="skill-category-title">BI & Visualization</p>
+        <div class="skill-pills">
+          <div class="pill">Power BI</div>
+          <div class="pill">Streamlit</div>
+        </div>
+      </div>
+      <div>
+        <p class="skill-category-title">Development</p>
+        <div class="skill-pills">
+          <div class="pill">HTML</div>
+          <div class="pill">Java</div>
+          <div class="pill">PHP</div>
+          <div class="pill">PostgreSQL</div>
+          <div class="pill">Bootstrap</div>
+        </div>
+      </div>
+      <div>
+        <p class="skill-category-title">Soft Skills</p>
+        <div class="skill-pills">
+          <div class="pill">Communication</div>
+          <div class="pill">Problem Solving</div>
+          <div class="pill">Presentation</div>
+          <div class="pill">Teamwork</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">Work</p>
+    <h2 class="section-title">Projects</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-num">01</div>
+        <h3 class="project-title">AI-Based Face Recognition Attendance System</h3>
+        <div class="project-desc">
+          <ul>
+            <li>Real-time attendance tracking via live webcam</li>
+            <li>Detects & recognizes faces with high accuracy</li>
+            <li>Marks attendance with date & time stamps</li>
+            <li>Prevents duplicate entries per day</li>
+            <li>Automatically ignores unknown faces</li>
+          </ul>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">Face Recognition</span>
+          <span class="tech-tag">Pandas</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">02</div>
+        <h3 class="project-title">Movie Recommender System</h3>
+        <div class="project-desc">
+          <ul>
+            <li>Real-time movie recommendation engine</li>
+            <li>Recommends titles within the same genre</li>
+            <li>Powered by cosine similarity algorithms</li>
+            <li>Implemented using Natural Language Processing</li>
+          </ul>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">Cosine Similarity</span>
+          <span class="tech-tag">Pandas</span>
+          <span class="tech-tag">Streamlit</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">03</div>
+        <h3 class="project-title">Jail Management System</h3>
+        <div class="project-desc">
+          <ul>
+            <li>Full-stack solution for correctional facility operations</li>
+            <li>Handled complete database design & management</li>
+            <li>Supported robust backend development</li>
+          </ul>
+        </div>
+        <div class="tech-tags">
+          <span class="tech-tag">HTML/CSS</span>
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">PHP</span>
+          <span class="tech-tag">Bootstrap</span>
+          <span class="tech-tag">PostgreSQL</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Certifications</h2>
+    <div class="section-divider"></div>
+    <div class="cert-list">
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">National Workshop on Machine Learning Algorithms</div>
+          <div class="cert-issuer">Kerala State Council for Science Technology and Environment (KSCSTE)</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Data Science</div>
+          <div class="cert-issuer">IBM</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Business Intelligence (BI) Analyst</div>
+          <div class="cert-issuer">IBM</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">IIT Bombay Certified — Ruby Training</div>
+          <div class="cert-issuer">Spoken Tutorial, EduPyramids, SINE, IIT Bombay</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Tech Labs Initiative — Generative AI with Google Cloud</div>
+          <div class="cert-issuer">Google</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Tech Labs Initiative — Android with Compose</div>
+          <div class="cert-issuer">Google</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Certified Cyber Security Analyst</div>
+          <div class="cert-issuer">RedTeam Hacker Academy</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">IIT Kanpur Certified — Google Cloud Computing Foundations</div>
+          <div class="cert-issuer">NPTEL</div>
+        </div>
+      </div>
+
+      <div class="cert-item">
+        <div class="cert-icon">✦</div>
+        <div>
+          <div class="cert-name">Python Full Stack Development</div>
+          <div class="cert-issuer">SMEClabs</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Reach Out</p>
+    <h2 class="section-title">Contact</h2>
+    <div class="section-divider"></div>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-intro">I'm always open to new opportunities, collaborations, and conversations about data science. Whether you have a project in mind or just want to connect — feel free to reach out.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:jessmariajose7@gmail.com" class="contact-link">
+          <div class="contact-link-icon">@</div>
+          <div>
+            <div class="contact-link-label">Email</div>
+            <div class="contact-link-value">jessmariajose7@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/jess-maria-jose" target="_blank" class="contact-link">
+          <div class="contact-link-icon">in</div>
+          <div>
+            <div class="contact-link-label">LinkedIn</div>
+            <div class="contact-link-value">jess-maria-jose</div>
+          </div>
+        </a>
+        <a href="https://github.com/jessmariajose" target="_blank" class="contact-link">
+          <div class="contact-link-icon">⌥</div>
+          <div>
+            <div class="contact-link-label">GitHub</div>
+            <div class="contact-link-value">github.com/jessmariajose</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-name">Jess Maria Jose</div>
+    <div class="footer-copy">© 2026 · Data Science Portfolio</div>
+  </footer>
+
+</body>
+</html>
